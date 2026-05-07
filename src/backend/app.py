@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../.
 from parsers.mustgather_parser import parse_mustgather
 from backend.analyzers.problem_detector import detect_problems
 from backend.analyzers.recommendations_engine import generate_recommendations
+from backend.analyzers.dependency_analyzer import DependencyAnalyzer
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -299,6 +300,54 @@ def get_recommendations(upload_id):
     except Exception as e:
         logger.error(f"Error generating recommendations: {e}")
         return jsonify({"error": f"Error generating recommendations: {str(e)}"}), 500
+
+
+@app.route('/api/dependencies/<upload_id>', methods=['GET'])
+def get_dependencies(upload_id):
+    """
+    Get dependency graph for uploaded must-gather
+
+    Args:
+        upload_id: Upload identifier
+
+    Returns:
+        JSON with dependency graph (nodes and edges)
+    """
+    # Check if upload exists
+    if upload_id not in uploads and upload_id != 'demo':
+        return jsonify({"error": "Upload not found"}), 404
+
+    # Check if parsed data exists
+    if upload_id not in parsed_data:
+        return jsonify({"error": "No parsed data available"}), 404
+
+    cluster_state = parsed_data[upload_id]
+
+    try:
+        # Build dependency graph
+        analyzer = DependencyAnalyzer(cluster_state)
+        analyzer.build_graph()
+
+        # Get circular dependencies
+        cycles = analyzer.detect_circular_dependencies()
+
+        # Get missing dependencies
+        missing = analyzer.find_missing_dependencies()
+
+        # Convert to JSON format
+        graph_data = analyzer.to_json()
+
+        # Add additional analysis
+        graph_data["circular_dependencies"] = [
+            {"cycle": cycle} for cycle in cycles
+        ]
+        graph_data["missing_dependencies"] = missing
+
+        return jsonify(graph_data)
+
+    except Exception as e:
+        logger.error(f"Error building dependency graph: {e}")
+        return jsonify({"error": f"Error building dependency graph: {str(e)}"}), 500
 
 
 @app.route('/api/analyze/<upload_id>', methods=['GET'])
