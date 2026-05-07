@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../.
 
 from parsers.mustgather_parser import parse_mustgather
 from backend.analyzers.problem_detector import detect_problems
+from backend.analyzers.recommendations_engine import generate_recommendations
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -236,6 +237,68 @@ def get_problems(upload_id):
     except Exception as e:
         logger.error(f"Error detecting problems: {e}")
         return jsonify({"error": f"Error detecting problems: {str(e)}"}), 500
+
+
+@app.route('/api/recommendations/<upload_id>', methods=['GET'])
+def get_recommendations(upload_id):
+    """
+    Get recommendations for uploaded must-gather
+
+    Args:
+        upload_id: Upload identifier
+
+    Query Parameters:
+        target: Target OCP version (optional)
+
+    Returns:
+        JSON with list of recommendations
+    """
+    # Check if upload exists
+    if upload_id not in uploads and upload_id != 'demo':
+        return jsonify({"error": "Upload not found"}), 404
+
+    # Check if parsed data exists
+    if upload_id not in parsed_data:
+        return jsonify({"error": "No parsed data available"}), 404
+
+    cluster_state = parsed_data[upload_id]
+    target_version = request.args.get('target')
+
+    try:
+        # Detect problems first
+        problems = detect_problems(cluster_state, target_version)
+
+        # Generate recommendations
+        recommendations = generate_recommendations(problems, cluster_state)
+
+        # Group by priority
+        critical = [r.to_dict() for r in recommendations if r.priority == "critical"]
+        high = [r.to_dict() for r in recommendations if r.priority == "high"]
+        medium = [r.to_dict() for r in recommendations if r.priority == "medium"]
+        low = [r.to_dict() for r in recommendations if r.priority == "low"]
+
+        return jsonify({
+            "upload_id": upload_id,
+            "ocp_version": cluster_state.ocp_version,
+            "target_version": target_version or cluster_state.ocp_version,
+            "recommendations": {
+                "critical": critical,
+                "high": high,
+                "medium": medium,
+                "low": low
+            },
+            "stats": {
+                "total": len(recommendations),
+                "critical": len(critical),
+                "high": len(high),
+                "medium": len(medium),
+                "low": len(low)
+            }
+        })
+
+    except Exception as e:
+        logger.error(f"Error generating recommendations: {e}")
+        return jsonify({"error": f"Error generating recommendations: {str(e)}"}), 500
 
 
 @app.route('/api/analyze/<upload_id>', methods=['GET'])
