@@ -8,8 +8,19 @@ REST API backend for OperatorWeb frontend.
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
+import sys
 import uuid
 from datetime import datetime
+import logging
+
+# Add parent directory to path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
+
+from parsers.mustgather_parser import parse_mustgather
+
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for frontend
@@ -20,6 +31,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # In-memory storage (replace with database later)
 uploads = {}
+parsed_data = {}  # Store parsed cluster states
 
 
 @app.route('/')
@@ -41,7 +53,7 @@ def home():
 @app.route('/api/upload', methods=['POST'])
 def upload_mustgather():
     """
-    Upload must-gather archive
+    Upload must-gather archive and parse it
 
     Returns:
         JSON with upload_id and status
@@ -71,17 +83,41 @@ def upload_mustgather():
         "filename": file.filename,
         "filepath": filepath,
         "uploaded_at": datetime.now().isoformat(),
-        "status": "uploaded"
+        "status": "parsing"
     }
 
-    # TODO: Parse must-gather in background
+    # Parse must-gather
+    try:
+        logger.info(f"Parsing must-gather: {filepath}")
+        cluster_state = parse_mustgather(filepath)
 
-    return jsonify({
-        "success": True,
-        "upload_id": upload_id,
-        "filename": file.filename,
-        "message": "File uploaded successfully"
-    })
+        # Store parsed data
+        parsed_data[upload_id] = cluster_state
+        uploads[upload_id]["status"] = "parsed"
+        uploads[upload_id]["ocp_version"] = cluster_state.ocp_version
+        uploads[upload_id]["operator_count"] = len(cluster_state.operators)
+
+        logger.info(f"Successfully parsed {len(cluster_state.operators)} operators")
+
+        return jsonify({
+            "success": True,
+            "upload_id": upload_id,
+            "filename": file.filename,
+            "message": "File uploaded and parsed successfully",
+            "ocp_version": cluster_state.ocp_version,
+            "operator_count": len(cluster_state.operators)
+        })
+
+    except Exception as e:
+        logger.error(f"Error parsing must-gather: {e}")
+        uploads[upload_id]["status"] = "parse_error"
+        uploads[upload_id]["error"] = str(e)
+
+        return jsonify({
+            "success": False,
+            "upload_id": upload_id,
+            "error": f"Error parsing must-gather: {str(e)}"
+        }), 500
 
 
 @app.route('/api/operators/<upload_id>', methods=['GET'])
@@ -99,52 +135,50 @@ def get_operators(upload_id):
     if upload_id not in uploads and upload_id != 'demo':
         return jsonify({"error": "Upload not found"}), 404
 
-    # TODO: Parse must-gather and extract real operators
-    # For now, return mock data
+    # Return parsed data if available
+    if upload_id in parsed_data:
+        cluster_state = parsed_data[upload_id]
+        return jsonify({
+            "upload_id": upload_id,
+            "ocp_version": cluster_state.ocp_version,
+            "operators": [op.to_dict() for op in cluster_state.operators],
+            "count": len(cluster_state.operators),
+            "stats": cluster_state.to_dict()["stats"]
+        })
 
-    operators = [
-        {
-            "name": "openshift-logging",
-            "version": "5.5.0",
-            "namespace": "openshift-logging",
-            "phase": "Succeeded",
-            "csv_name": "cluster-logging.5.5.0"
-        },
-        {
-            "name": "servicemesh-operator",
-            "version": "2.3.0",
-            "namespace": "openshift-operators",
-            "phase": "Succeeded",
-            "csv_name": "servicemeshoperator.v2.3.0"
-        },
-        {
-            "name": "elasticsearch-operator",
-            "version": "5.5.0",
-            "namespace": "openshift-operators-redhat",
-            "phase": "Succeeded",
-            "csv_name": "elasticsearch-operator.5.5.0"
-        },
-        {
-            "name": "jaeger-operator",
-            "version": "1.42.0",
-            "namespace": "openshift-distributed-tracing",
-            "phase": "Succeeded",
-            "csv_name": "jaeger-operator.v1.42.0"
-        },
-        {
-            "name": "kiali-operator",
-            "version": "1.65.0",
-            "namespace": "openshift-operators",
-            "phase": "Succeeded",
-            "csv_name": "kiali-operator.v1.65.0"
-        }
-    ]
+    # Fallback: Return mock data for demo
+    if upload_id == 'demo':
+        operators = [
+            {
+                "name": "openshift-logging",
+                "version": "5.5.0",
+                "namespace": "openshift-logging",
+                "phase": "Succeeded",
+                "csv_name": "cluster-logging.5.5.0"
+            },
+            {
+                "name": "servicemesh-operator",
+                "version": "2.3.0",
+                "namespace": "openshift-operators",
+                "phase": "Succeeded",
+                "csv_name": "servicemeshoperator.v2.3.0"
+            },
+            {
+                "name": "elasticsearch-operator",
+                "version": "5.5.0",
+                "namespace": "openshift-operators-redhat",
+                "phase": "Succeeded",
+                "csv_name": "elasticsearch-operator.5.5.0"
+            }
+        ]
 
-    return jsonify({
-        "upload_id": upload_id,
-        "operators": operators,
-        "count": len(operators)
-    })
+        return jsonify({
+            "upload_id": upload_id,
+            "operators": operators,
+            "count": len(operators)
+        })
+
+    return jsonify({"error": "No data available for this upload"}), 404
 
 
 @app.route('/api/analyze/<upload_id>', methods=['GET'])
