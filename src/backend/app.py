@@ -17,6 +17,7 @@ import logging
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 
 from parsers.mustgather_parser import parse_mustgather
+from backend.analyzers.problem_detector import detect_problems
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -179,6 +180,62 @@ def get_operators(upload_id):
         })
 
     return jsonify({"error": "No data available for this upload"}), 404
+
+
+@app.route('/api/problems/<upload_id>', methods=['GET'])
+def get_problems(upload_id):
+    """
+    Get detected problems for uploaded must-gather
+
+    Args:
+        upload_id: Upload identifier
+
+    Query Parameters:
+        target: Target OCP version for upgrade check (optional)
+
+    Returns:
+        JSON with list of problems
+    """
+    # Check if upload exists
+    if upload_id not in uploads and upload_id != 'demo':
+        return jsonify({"error": "Upload not found"}), 404
+
+    # Check if parsed data exists
+    if upload_id not in parsed_data:
+        return jsonify({"error": "No parsed data available"}), 404
+
+    cluster_state = parsed_data[upload_id]
+    target_version = request.args.get('target')
+
+    try:
+        # Detect problems
+        problems = detect_problems(cluster_state, target_version)
+
+        # Group by severity
+        critical = [p.to_dict() for p in problems if p.severity == "critical"]
+        warnings = [p.to_dict() for p in problems if p.severity == "warning"]
+        info = [p.to_dict() for p in problems if p.severity == "info"]
+
+        return jsonify({
+            "upload_id": upload_id,
+            "ocp_version": cluster_state.ocp_version,
+            "target_version": target_version or cluster_state.ocp_version,
+            "problems": {
+                "critical": critical,
+                "warnings": warnings,
+                "info": info
+            },
+            "stats": {
+                "total": len(problems),
+                "critical": len(critical),
+                "warnings": len(warnings),
+                "info": len(info)
+            }
+        })
+
+    except Exception as e:
+        logger.error(f"Error detecting problems: {e}")
+        return jsonify({"error": f"Error detecting problems: {str(e)}"}), 500
 
 
 @app.route('/api/analyze/<upload_id>', methods=['GET'])

@@ -1,0 +1,69 @@
+{
+  "issues": [
+    {
+      "id": "LOGGING-001",
+      "operator": "Red Hat OpenShift Logging",
+      "version": "5.5.0",
+      "title": "Performance degradation on large clusters",
+      "description": "Logging operator v5.5.0 may experience performance issues on clusters with 100+ nodes",
+      "severity": "warning",
+      "impact": "Slow log collection, high CPU usage",
+      "resolution": "Upgrade to v5.7.0+ which includes performance optimizations",
+      "kcs_link": "https://access.redhat.com/solutions/12345"
+    },
+    {
+      "id": "MESH-001",
+      "operator": "Red Hat OpenShift Service Mesh",
+      "version": "2.3.0",
+      "title": "Incompatible with OCP 4.18",
+      "description": "ServiceMesh 2.3.0 is not compatible with OpenShift 4.18 due to API changes",
+      "severity": "critical",
+      "impact": "Upgrade to OCP 4.18 will fail",
+      "resolution": "Upgrade ServiceMesh to v2.5.0 or later before upgrading OCP",
+      "kcs_link": "https://access.redhat.com/solutions/67890"
+    },
+    {
+      "id": "ES-001",
+      "operator": "OpenShift Elasticsearch Operator",
+      "version": "*",
+      "title": "Requires SSD storage for production",
+      "description": "Elasticsearch requires SSD storage for optimal performance in production environments",
+      "severity": "warning",
+      "impact": "10x slower query performance on HDD storage",
+      "resolution": "Migrate Elasticsearch to SSD-backed StorageClass",
+      "kcs_link": "https://access.redhat.com/solutions/11111"
+    },
+    {
+      "id": "ES-002",
+      "operator": "OpenShift Elasticsearch Operator",
+      "phase": "Failed",
+      "title": "Elasticsearch operator in failed state",
+      "description": "Elasticsearch operator has failed, commonly due to storage or resource issues",
+      "severity": "critical",
+      "impact": "Logging and monitoring data not being stored",
+      "resolution": "Check operator logs, verify storage class exists, ensure sufficient resources",
+      "kcs_link": "https://access.redhat.com/solutions/22222"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "CONFIG-001",
+      "operator": "Red Hat OpenShift Logging",
+      "parameter": "retention",
+      "issue": "Default retention too high",
+      "current_default": "7 days",
+      "recommended": "3 days",
+      "impact": "Excessive storage usage (150GB+ wasted)",
+      "severity": "info"
+    },
+    {
+      "id": "CONFIG-002",
+      "operator": "Red Hat OpenShift Service Mesh",
+      "parameter": "tracing",
+      "issue": "Distributed tracing disabled",
+      "recommended": "Enable Jaeger tracing",
+      "impact": "Limited debugging capability for microservices",
+      "severity": "info"
+    }
+  ]
+}

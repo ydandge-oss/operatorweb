@@ -1,0 +1,129 @@
+{
+  "ocp_versions": {
+    "4.14": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.4.0",
+          "max_version": "5.6.0",
+          "recommended": "5.5.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.2.0",
+          "max_version": "2.4.0",
+          "recommended": "2.3.0"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.4.0",
+          "max_version": "5.6.0",
+          "recommended": "5.5.0"
+        }
+      }
+    },
+    "4.15": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.5.0",
+          "max_version": "5.7.0",
+          "recommended": "5.6.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.3.0",
+          "max_version": "2.4.0",
+          "recommended": "2.4.0"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.5.0",
+          "max_version": "5.7.0",
+          "recommended": "5.6.0"
+        }
+      }
+    },
+    "4.16": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.5.0",
+          "max_version": "5.8.0",
+          "recommended": "5.7.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.3.0",
+          "max_version": "2.5.0",
+          "recommended": "2.4.0"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.5.0",
+          "max_version": "5.8.0",
+          "recommended": "5.7.0"
+        },
+        "Kiali Operator": {
+          "min_version": "1.60.0",
+          "max_version": "1.73.0",
+          "recommended": "1.65.0"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "1.38.0",
+          "max_version": "1.47.0",
+          "recommended": "1.42.0"
+        }
+      }
+    },
+    "4.17": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.7.0",
+          "max_version": "5.9.0",
+          "recommended": "5.8.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.4.0",
+          "max_version": "2.5.0",
+          "recommended": "2.5.0"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.7.0",
+          "max_version": "5.9.0",
+          "recommended": "5.8.0"
+        },
+        "Kiali Operator": {
+          "min_version": "1.65.0",
+          "max_version": "1.73.0",
+          "recommended": "1.73.0"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "1.42.0",
+          "max_version": "1.51.0",
+          "recommended": "1.47.0"
+        }
+      }
+    },
+    "4.18": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.8.0",
+          "max_version": null,
+          "recommended": "5.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": null,
+          "recommended": "2.6.0"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.8.0",
+          "max_version": null,
+          "recommended": "5.9.0"
+        },
+        "Kiali Operator": {
+          "min_version": "1.73.0",
+          "max_version": null,
+          "recommended": "1.73.0"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "1.47.0",
+          "max_version": null,
+          "recommended": "1.51.0"
+        }
+      }
+    }
+  }
+}
