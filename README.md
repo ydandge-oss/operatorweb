@@ -27,20 +27,37 @@ OperatorWeb is an intelligent tool that maps OpenShift operator dependencies and
 
 ## 🚀 **Quick Start**
 
+### **🎨 WEB UI (Recommended - Beautiful Dashboard)**
+
 ```bash
-# Clone repository
+# Setup frontend (React/Vue)
 cd /home/ydandge/operatorweb
+# See UI_QUICKSTART.md for complete setup
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Run analyzer on must-gather
-python src/backend/main.py --must-gather /path/to/must-gather
-
-# Launch web UI
+# Start backend API
+source venv/bin/activate
 python src/backend/app.py
-# Open browser: http://localhost:5000
+
+# Start frontend (in new terminal)
+cd frontend
+npm run dev
+
+# Open browser: http://localhost:5173
 ```
+
+### **💻 CLI (Alternative - Terminal Tool)**
+
+```bash
+# Already setup! Just run:
+cd /home/ydandge/operatorweb
+source venv/bin/activate
+python src/backend/main.py --help
+
+# Analyze must-gather
+python src/backend/main.py analyze /path/to/must-gather
+```
+
+**📖 Choose Your Path:** See `CHOOSE_YOUR_PATH.md` for detailed comparison!
 
 ---
 
