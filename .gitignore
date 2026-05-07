@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+
+# Data files
+data/test-data/*.tar.gz
+data/test-data/must-gather-*/
+*.log
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# Environment variables
+.env
+.env.local
+
+# Frontend
+node_modules/
+src/frontend/dist/
+src/frontend/build/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GitLab CI/CD
+.gitlab-ci-local/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Compressed files (except reference data)
+*.tar.gz
+*.zip
+!data/reference-data/*.tar.gz
