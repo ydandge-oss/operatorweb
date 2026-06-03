@@ -1,36 +1,101 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import FileUpload from '../components/FileUpload';
 import Loading from '../components/Loading';
-import { uploadMustGather } from '../api/client';
-import { CheckCircle, XCircle, Clock } from 'lucide-react';
+import { uploadMustGather, getUploadStatus } from '../api/client';
+import { CheckCircle, XCircle, Clock, Loader } from 'lucide-react';
 
 function Home() {
   const [uploadedFile, setUploadedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [parsing, setParsing] = useState(false);
   const [uploadStatus, setUploadStatus] = useState(null);
+  const [statusMessage, setStatusMessage] = useState('');
   const navigate = useNavigate();
+  const pollIntervalRef = useRef(null);
+
+  // Cleanup polling on unmount
+  useEffect(() => {
+    return () => {
+      if (pollIntervalRef.current) {
+        clearInterval(pollIntervalRef.current);
+      }
+    };
+  }, []);
+
+  const pollUploadStatus = async (uploadId) => {
+    try {
+      const status = await getUploadStatus(uploadId);
+
+      if (status.status === 'parsed') {
+        // Parsing complete
+        clearInterval(pollIntervalRef.current);
+        setParsing(false);
+        setStatusMessage('Parsing complete! Redirecting to dashboard...');
+
+        // Redirect to dashboard
+        setTimeout(() => {
+          navigate(`/dashboard/${uploadId}`);
+        }, 1000);
+      } else if (status.status === 'error') {
+        // Parsing error
+        clearInterval(pollIntervalRef.current);
+        setParsing(false);
+        setUploadStatus({
+          success: false,
+          error: status.error || 'Error parsing must-gather'
+        });
+      } else if (status.status === 'parsing') {
+        setStatusMessage('Parsing must-gather... This may take a few minutes for large files.');
+      } else if (status.status === 'uploaded') {
+        setStatusMessage('Upload complete. Starting parser...');
+      }
+    } catch (error) {
+      console.error('Error polling status:', error);
+      clearInterval(pollIntervalRef.current);
+      setParsing(false);
+      setUploadStatus({
+        success: false,
+        error: 'Error checking upload status'
+      });
+    }
+  };
 
   const handleFileUpload = async (file) => {
     setUploadedFile(file);
     setUploading(true);
     setUploadStatus(null);
+    setStatusMessage('Uploading file...');
 
     try {
       const result = await uploadMustGather(file);
-      setUploadStatus({ success: true, data: result });
 
-      // Redirect to dashboard after 2 seconds
-      setTimeout(() => {
-        navigate(`/dashboard/${result.upload_id}`);
-      }, 2000);
+      if (result.success) {
+        // Upload successful, start polling for parsing status
+        setUploading(false);
+        setParsing(true);
+        setStatusMessage('Upload complete. Starting parser...');
+
+        // Start polling every 2 seconds
+        pollIntervalRef.current = setInterval(() => {
+          pollUploadStatus(result.upload_id);
+        }, 2000);
+
+        // Poll immediately
+        pollUploadStatus(result.upload_id);
+      } else {
+        setUploading(false);
+        setUploadStatus({
+          success: false,
+          error: result.error || 'Upload failed'
+        });
+      }
     } catch (error) {
+      setUploading(false);
       setUploadStatus({
         success: false,
         error: error.message || 'Upload failed'
       });
-    } finally {
-      setUploading(false);
     }
   };
 
@@ -62,34 +127,37 @@ function Home() {
           </div>
         )}
 
-        {uploadStatus && (
-          <div className={`mt-8 max-w-2xl mx-auto p-6 rounded-lg ${
-            uploadStatus.success
-              ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
-              : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'
-          }`}>
+        {/* Parsing Status */}
+        {parsing && (
+          <div className="mt-8 max-w-2xl mx-auto p-6 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
             <div className="flex items-start space-x-3">
-              {uploadStatus.success ? (
-                <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-              ) : (
-                <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-              )}
+              <Loader className="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5 animate-spin" />
               <div className="flex-1">
-                <p className={`font-semibold ${
-                  uploadStatus.success
-                    ? 'text-green-800 dark:text-green-200'
-                    : 'text-red-800 dark:text-red-200'
-                }`}>
-                  {uploadStatus.success ? '✓ Upload Successful!' : '✗ Upload Failed'}
+                <p className="font-semibold text-blue-800 dark:text-blue-200">
+                  Processing...
                 </p>
-                <p className={`text-sm mt-1 ${
-                  uploadStatus.success
-                    ? 'text-green-700 dark:text-green-300'
-                    : 'text-red-700 dark:text-red-300'
-                }`}>
-                  {uploadStatus.success
-                    ? `File: ${uploadedFile?.name} • Redirecting to dashboard...`
-                    : uploadStatus.error}
+                <p className="text-sm mt-1 text-blue-700 dark:text-blue-300">
+                  {statusMessage}
+                </p>
+                <p className="text-xs mt-2 text-blue-600 dark:text-blue-400">
+                  File: {uploadedFile?.name}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Error Status */}
+        {uploadStatus && !uploadStatus.success && (
+          <div className="mt-8 max-w-2xl mx-auto p-6 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
+            <div className="flex items-start space-x-3">
+              <XCircle className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <p className="font-semibold text-red-800 dark:text-red-200">
+                  ✗ Upload Failed
+                </p>
+                <p className="text-sm mt-1 text-red-700 dark:text-red-300">
+                  {uploadStatus.error}
                 </p>
               </div>
             </div>

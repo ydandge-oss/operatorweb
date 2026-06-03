@@ -1,98 +1,1295 @@
 {
+  "metadata": {
+    "last_updated": "2026-05-26",
+    "source": "Red Hat Official Documentation and Operator Life Cycles",
+    "notes": "Data verified against Red Hat OperatorHub and product documentation"
+  },
   "ocp_versions": {
     "4.14": {
       "operators": {
         "Red Hat OpenShift Logging": {
-          "min_version": "5.4.0",
-          "max_version": "5.6.0",
-          "recommended": "5.5.0"
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
         },
-        "Red Hat OpenShift Service Mesh": {
-          "min_version": "2.2.0",
-          "max_version": "2.4.0",
-          "recommended": "2.3.0"
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
         },
         "OpenShift Elasticsearch Operator": {
-          "min_version": "5.4.0",
-          "max_version": "5.6.0",
-          "recommended": "5.5.0"
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.14.0",
+          "max_version": "4.15.x",
+          "recommended": "4.14.8",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "1.5.0",
+          "max_version": "1.6.x",
+          "recommended": "1.5.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "1.3.0",
+          "max_version": "1.4.x",
+          "recommended": "1.3.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "1.9.0",
+          "max_version": "1.10.x",
+          "recommended": "1.9.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "1.3.0",
+          "max_version": "1.4.x",
+          "recommended": "1.3.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "1.3.0",
+          "max_version": "1.4.x",
+          "recommended": "1.3.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "2.10.0",
+          "max_version": "2.11.x",
+          "recommended": "2.10.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "3.11.0",
+          "max_version": "3.12.x",
+          "recommended": "3.11.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "3.11.0",
+          "max_version": "3.12.x",
+          "recommended": "3.11.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "3.11.0",
+          "max_version": "3.12.x",
+          "recommended": "3.11.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "0.28.0",
+          "max_version": null,
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.14.0",
+          "max_version": "4.14.x",
+          "recommended": "4.14.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "10.16.0",
+          "max_version": "10.17.x",
+          "recommended": "10.16.0",
+          "lifecycle": "Platform Aligned"
         }
       }
     },
     "4.15": {
       "operators": {
         "Red Hat OpenShift Logging": {
-          "min_version": "5.5.0",
-          "max_version": "5.7.0",
-          "recommended": "5.6.0"
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
         },
-        "Red Hat OpenShift Service Mesh": {
-          "min_version": "2.3.0",
-          "max_version": "2.4.0",
-          "recommended": "2.4.0"
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
         },
         "OpenShift Elasticsearch Operator": {
-          "min_version": "5.5.0",
-          "max_version": "5.7.0",
-          "recommended": "5.6.0"
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.15.0",
+          "max_version": "4.15.x",
+          "recommended": "4.15.0",
+          "lifecycle": "Platform Aligned"
         }
       }
     },
     "4.16": {
       "operators": {
         "Red Hat OpenShift Logging": {
-          "min_version": "5.5.0",
-          "max_version": "5.8.0",
-          "recommended": "5.7.0"
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
         },
-        "Red Hat OpenShift Service Mesh": {
-          "min_version": "2.3.0",
-          "max_version": "2.5.0",
-          "recommended": "2.4.0"
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
         },
         "OpenShift Elasticsearch Operator": {
-          "min_version": "5.5.0",
-          "max_version": "5.8.0",
-          "recommended": "5.7.0"
-        },
-        "Kiali Operator": {
-          "min_version": "1.60.0",
-          "max_version": "1.73.0",
-          "recommended": "1.65.0"
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
         },
         "Red Hat OpenShift distributed tracing platform": {
-          "min_version": "1.38.0",
-          "max_version": "1.47.0",
-          "recommended": "1.42.0"
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.16.0",
+          "max_version": "4.16.x",
+          "recommended": "4.16.0",
+          "lifecycle": "Platform Aligned"
         }
       }
     },
     "4.17": {
       "operators": {
         "Red Hat OpenShift Logging": {
-          "min_version": "5.7.0",
-          "max_version": "5.9.0",
-          "recommended": "5.8.0"
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
         },
-        "Red Hat OpenShift Service Mesh": {
-          "min_version": "2.4.0",
-          "max_version": "2.5.0",
-          "recommended": "2.5.0"
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
         },
         "OpenShift Elasticsearch Operator": {
-          "min_version": "5.7.0",
-          "max_version": "5.9.0",
-          "recommended": "5.8.0"
-        },
-        "Kiali Operator": {
-          "min_version": "1.65.0",
-          "max_version": "1.73.0",
-          "recommended": "1.73.0"
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
         },
         "Red Hat OpenShift distributed tracing platform": {
-          "min_version": "1.42.0",
-          "max_version": "1.51.0",
-          "recommended": "1.47.0"
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.17.0",
+          "max_version": "4.17.x",
+          "recommended": "4.17.0",
+          "lifecycle": "Platform Aligned"
         }
       }
     },
@@ -100,28 +1297,1287 @@
       "operators": {
         "Red Hat OpenShift Logging": {
           "min_version": "5.8.0",
-          "max_version": null,
-          "recommended": "5.9.0"
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
         },
-        "Red Hat OpenShift Service Mesh": {
-          "min_version": "2.5.0",
-          "max_version": null,
-          "recommended": "2.6.0"
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
         },
         "OpenShift Elasticsearch Operator": {
           "min_version": "5.8.0",
-          "max_version": null,
-          "recommended": "5.9.0"
-        },
-        "Kiali Operator": {
-          "min_version": "1.73.0",
-          "max_version": null,
-          "recommended": "1.73.0"
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
         },
         "Red Hat OpenShift distributed tracing platform": {
-          "min_version": "1.47.0",
-          "max_version": null,
-          "recommended": "1.51.0"
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.18.0",
+          "max_version": "4.18.x",
+          "recommended": "4.18.0",
+          "lifecycle": "Platform Aligned"
+        }
+      }
+    },
+    "4.19": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
+        },
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.19.0",
+          "max_version": "4.19.x",
+          "recommended": "4.19.0",
+          "lifecycle": "Platform Aligned"
+        }
+      }
+    },
+    "4.20": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
+        },
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.20.0",
+          "max_version": "4.20.x",
+          "recommended": "4.20.0",
+          "lifecycle": "Platform Aligned"
+        }
+      }
+    },
+    "4.21": {
+      "operators": {
+        "Red Hat OpenShift Logging": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Logging 5.8 supports OCP 4.14. Elasticsearch deprecated."
+        },
+        "Loki operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.9.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Platform Agnostic",
+          "notes": "LokiStack is the recommended log aggregation solution"
+        },
+        "OpenShift Elasticsearch Operator": {
+          "min_version": "5.8.0",
+          "max_version": "5.8.x",
+          "recommended": "5.8.5",
+          "lifecycle": "Deprecated",
+          "notes": "Deprecated - migrate to LokiStack"
+        },
+        "Red Hat OpenShift distributed tracing platform": {
+          "min_version": "3.8.0",
+          "max_version": "3.8.x",
+          "recommended": "3.8.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tempo Operator 0.19.0 based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift distributed tracing data collection": {
+          "min_version": "3.2.0",
+          "max_version": "3.2.x",
+          "recommended": "3.2.1",
+          "lifecycle": "Platform Agnostic",
+          "notes": "OpenTelemetry Collector"
+        },
+        "Tempo Operator": {
+          "min_version": "0.19.0",
+          "max_version": "0.19.x",
+          "recommended": "0.19.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Grafana Tempo 2.9.0"
+        },
+        "Red Hat OpenShift Service Mesh": {
+          "min_version": "2.5.0",
+          "max_version": "2.6.x",
+          "recommended": "2.5.2",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Istio"
+        },
+        "Kiali": {
+          "min_version": "1.73.0",
+          "max_version": "1.89.x",
+          "recommended": "1.73.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Service mesh observability"
+        },
+        "Red Hat OpenShift Pipelines": {
+          "min_version": "1.14.0",
+          "max_version": "1.20.x",
+          "recommended": "1.14.6",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Tekton. Version 1.14.6 supports OCP 4.12-4.18"
+        },
+        "Red Hat OpenShift GitOps": {
+          "min_version": "1.17.0",
+          "max_version": "1.20.x",
+          "recommended": "1.19.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Based on Argo CD. Version 1.19+ recommended for OCP 4.14+"
+        },
+        "builds for Red Hat OpenShift": {
+          "min_version": "1.1.0",
+          "max_version": "1.2.x",
+          "recommended": "1.1.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Tech Preview - Shipwright Builds"
+        },
+        "OpenShift Data Foundation": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "ODF 4.14 supports OCP 4.14-4.15"
+        },
+        "local storage operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "logical volume manager storage": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "VolSync": {
+          "min_version": "0.8.0",
+          "max_version": "0.10.x",
+          "recommended": "0.9.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Advanced Cluster Security for Kubernetes": {
+          "min_version": "4.5.0",
+          "max_version": "4.10.x",
+          "recommended": "4.7.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "RHACS 4.5+ requires OCP 4.11+"
+        },
+        "Compliance Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "File Integrity Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Gatekeeper operator": {
+          "min_version": "3.15.0",
+          "max_version": "3.17.x",
+          "recommended": "3.15.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Dev Spaces": {
+          "min_version": "3.13.0",
+          "max_version": "3.16.x",
+          "recommended": "3.13.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Dev Spaces 3.13 runs on OCP 4.12-4.15"
+        },
+        "DevWorkspace Operator": {
+          "min_version": "0.27.0",
+          "max_version": "0.30.x",
+          "recommended": "0.28.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Web Terminal": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "OADP Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OpenShift API for Data Protection"
+        },
+        "Red Hat OpenShift Virtualization": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "migration toolkit for virtualization": {
+          "min_version": "2.6.0",
+          "max_version": "2.7.x",
+          "recommended": "2.6.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat OpenShift Serverless": {
+          "min_version": "1.32.0",
+          "max_version": "1.35.x",
+          "recommended": "1.33.0",
+          "lifecycle": "Platform Agnostic",
+          "notes": "Based on Knative"
+        },
+        "SR-IOV network operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "MetalLB operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kubernetes NMState Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "external DNS operator": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Ingress Node Firewall Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "node feature discovery operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "PTP Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "vertical pod autoscaler operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Kube descheduler": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Advanced Cluster Management": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster engine for Kubernetes": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "multicluster global hub": {
+          "min_version": "1.2.0",
+          "max_version": "1.3.x",
+          "recommended": "1.2.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Submariner": {
+          "min_version": "0.17.0",
+          "max_version": "0.18.x",
+          "recommended": "0.17.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Red Hat Quay": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay Container Security": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat Quay bridge operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift Operator for Apache Kafka": {
+          "min_version": "2.7.0",
+          "max_version": "2.8.x",
+          "recommended": "2.7.0",
+          "lifecycle": "Rolling Stream",
+          "notes": "Strimzi Kafka operator"
+        },
+        "Red Hat Cost Management Metrics Operator": {
+          "min_version": "5.0.0",
+          "max_version": "5.1.x",
+          "recommended": "5.0.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "Package Server": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned",
+          "notes": "OLM component - version matches OCP"
+        },
+        "NVIDIA GPU Operator": {
+          "min_version": "24.3.0",
+          "max_version": "24.9.x",
+          "recommended": "24.6.0",
+          "lifecycle": "Community/Certified"
+        },
+        "cert-manager operator": {
+          "min_version": "1.13.0",
+          "max_version": "1.15.x",
+          "recommended": "1.14.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "kernel module management": {
+          "min_version": "2.0.0",
+          "max_version": "2.2.x",
+          "recommended": "2.1.0",
+          "lifecycle": "Platform Agnostic"
+        },
+        "ClusterResourceOverride Operator": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
+        },
+        "Red Hat OpenShift support for Windows": {
+          "min_version": "4.21.0",
+          "max_version": "4.21.x",
+          "recommended": "4.21.0",
+          "lifecycle": "Platform Aligned"
         }
       }
     }

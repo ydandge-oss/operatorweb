@@ -125,12 +125,13 @@ class MustGatherParser:
 
     def _parse_operators(self) -> List[Operator]:
         """
-        Parse all operators from must-gather
+        Parse all operators from must-gather (deduplicated)
 
         Returns:
-            List of Operator objects
+            List of Operator objects (deduplicated by name+version)
         """
         operators = []
+        seen_operators = {}  # Track unique operators by name+version
 
         # Look for operator CSVs in common locations
         csv_paths = self._find_csv_files()
@@ -141,11 +142,27 @@ class MustGatherParser:
             try:
                 operator = self._parse_csv_file(csv_path)
                 if operator:
-                    operators.append(operator)
+                    # Create unique key: name + version
+                    unique_key = f"{operator.name}:{operator.version}"
+
+                    # Only keep first occurrence (prefer openshift-operators namespace)
+                    if unique_key not in seen_operators:
+                        seen_operators[unique_key] = operator
+                        operators.append(operator)
+                    elif 'openshift-operators' in csv_path and operator.namespace == 'openshift-operators':
+                        # Replace with openshift-operators version if found
+                        seen_operators[unique_key] = operator
+                        # Remove old one and add new
+                        operators = [op for op in operators if f"{op.name}:{op.version}" != unique_key]
+                        operators.append(operator)
+                    else:
+                        # Skip duplicate
+                        logger.debug(f"Skipping duplicate operator: {unique_key} in namespace {operator.namespace}")
             except Exception as e:
                 logger.warning(f"Error parsing {csv_path}: {e}")
                 continue
 
+        logger.info(f"Parsed {len(operators)} unique operators (deduplicated from {len(csv_paths)} CSV files)")
         return operators
 
     def _find_csv_files(self) -> List[str]:

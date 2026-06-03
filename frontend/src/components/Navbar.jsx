@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Activity, Moon, Sun } from 'lucide-react';
+import { Activity, Moon, Sun, Settings, Zap } from 'lucide-react';
 import { useState } from 'react';
 
 function Navbar() {
@@ -29,10 +29,24 @@ function Navbar() {
               Home
             </Link>
             <Link
+              to="/quick-check"
+              className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            >
+              <Zap className="w-4 h-4" />
+              <span>Quick Check</span>
+            </Link>
+            <Link
               to="/dashboard"
               className="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             >
               Dashboard
+            </Link>
+            <Link
+              to="/admin"
+              className="flex items-center space-x-1 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+            >
+              <Settings className="w-4 h-4" />
+              <span>Admin</span>
             </Link>
 
             <button

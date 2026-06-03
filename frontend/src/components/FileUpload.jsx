@@ -68,7 +68,7 @@ function FileUpload({ onFileUpload }) {
           </p>
         </div>
         <p className="text-xs text-gray-400">
-          Supports: .tar.gz, .tar, .zip (max 500MB)
+          Supports: .tar.gz, .tar, .zip (max 5GB)
         </p>
       </div>
     </div>

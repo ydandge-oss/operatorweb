@@ -1,0 +1,250 @@
+{
+  "operators": {
+    "Red Hat OpenShift Logging": {
+      "5.4.0->5.5.0": {
+        "pre_upgrade_actions": [
+          "Backup existing Elasticsearch indices",
+          "Verify ClusterLogging CR is in Ready state",
+          "Check available storage for log retention during upgrade"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "5-10 minutes",
+        "rollback_supported": true
+      },
+      "5.5.0->5.6.0": {
+        "pre_upgrade_actions": [
+          "Review and update log retention policies",
+          "Ensure Elasticsearch cluster health is green",
+          "Backup ClusterLogging and ClusterLogForwarder CRs"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "5-10 minutes",
+        "rollback_supported": true
+      },
+      "5.6.0->5.7.0": {
+        "pre_upgrade_actions": [
+          "Migrate from Elasticsearch to LokiStack (recommended)",
+          "Update log forwarding configurations",
+          "Test new Loki query syntax if migrating"
+        ],
+        "breaking_changes": [
+          "Elasticsearch deprecated in favor of LokiStack"
+        ],
+        "known_issues": [
+          "Migration from ES to Loki requires manual intervention"
+        ],
+        "estimated_downtime": "10-15 minutes",
+        "rollback_supported": true
+      },
+      "5.7.0->5.8.0": {
+        "pre_upgrade_actions": [
+          "Verify LokiStack deployment is healthy",
+          "Update log collectors to Vector (FluentD deprecated)",
+          "Review and test log filtering rules"
+        ],
+        "breaking_changes": [
+          "FluentD collector deprecated, use Vector"
+        ],
+        "known_issues": [],
+        "estimated_downtime": "10-15 minutes",
+        "rollback_supported": true
+      },
+      "5.8.0->5.9.0": {
+        "pre_upgrade_actions": [
+          "Review updated RBAC permissions for log access",
+          "Test Vector collector performance in dev environment",
+          "Update any custom log forwarding configurations"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "5-10 minutes",
+        "rollback_supported": true
+      }
+    },
+    "Red Hat OpenShift Service Mesh": {
+      "2.2.0->2.3.0": {
+        "pre_upgrade_actions": [
+          "Backup ServiceMeshControlPlane and ServiceMeshMemberRoll CRs",
+          "Verify all mesh members are healthy",
+          "Review Envoy proxy version compatibility"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "10-20 minutes",
+        "rollback_supported": true
+      },
+      "2.3.0->2.4.0": {
+        "pre_upgrade_actions": [
+          "Update Istio custom resources to v1beta1 API",
+          "Review and update authorization policies",
+          "Test sidecar injection with updated mesh version"
+        ],
+        "breaking_changes": [
+          "v1alpha3 API deprecated for some resources"
+        ],
+        "known_issues": [],
+        "estimated_downtime": "15-25 minutes",
+        "rollback_supported": true
+      },
+      "2.4.0->2.5.0": {
+        "pre_upgrade_actions": [
+          "Migrate to WasmPlugin for custom extensions",
+          "Update mTLS configurations to new format",
+          "Review and update PeerAuthentication policies"
+        ],
+        "breaking_changes": [
+          "EnvoyFilter format changes for certain use cases",
+          "Deprecated Mixer telemetry completely removed"
+        ],
+        "known_issues": [
+          "Some third-party Istio extensions may need updates"
+        ],
+        "estimated_downtime": "20-30 minutes",
+        "rollback_supported": false
+      },
+      "2.5.0->2.6.0": {
+        "pre_upgrade_actions": [
+          "Review ambient mesh migration path if planning to adopt",
+          "Update Gateway API resources to v1",
+          "Test telemetry collection with OpenTelemetry"
+        ],
+        "breaking_changes": [
+          "Legacy Gateway API versions removed"
+        ],
+        "known_issues": [],
+        "estimated_downtime": "20-30 minutes",
+        "rollback_supported": false
+      }
+    },
+    "OpenShift Elasticsearch Operator": {
+      "5.4.0->5.5.0": {
+        "pre_upgrade_actions": [
+          "Verify Elasticsearch cluster health is green",
+          "Backup Elasticsearch indices and mappings",
+          "Check available disk space (recommend 20% free)"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "10-15 minutes per node",
+        "rollback_supported": true
+      },
+      "5.5.0->5.6.0": {
+        "pre_upgrade_actions": [
+          "Plan migration to LokiStack (Elasticsearch being deprecated)",
+          "Verify index lifecycle management policies",
+          "Review disk space for rolling upgrade"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "10-15 minutes per node",
+        "rollback_supported": true
+      },
+      "5.6.0->5.7.0": {
+        "pre_upgrade_actions": [
+          "CRITICAL: Plan migration to LokiStack - ES operator deprecated",
+          "Export existing data if needed for long-term retention",
+          "Set up LokiStack before upgrading cluster"
+        ],
+        "breaking_changes": [
+          "Elasticsearch operator deprecated - will be removed in future releases"
+        ],
+        "known_issues": [
+          "No automated migration path from ES to Loki"
+        ],
+        "estimated_downtime": "N/A - migration required",
+        "rollback_supported": true
+      }
+    },
+    "Kiali Operator": {
+      "1.60.0->1.65.0": {
+        "pre_upgrade_actions": [
+          "Backup Kiali CR configurations",
+          "Verify Prometheus is accessible for metrics",
+          "Review custom dashboard configurations"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "2-5 minutes",
+        "rollback_supported": true
+      },
+      "1.65.0->1.73.0": {
+        "pre_upgrade_actions": [
+          "Update Kiali CR to include new configuration options",
+          "Review and update custom graph settings",
+          "Test OpenShift OAuth integration"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "2-5 minutes",
+        "rollback_supported": true
+      }
+    },
+    "Red Hat OpenShift distributed tracing platform": {
+      "1.38.0->1.42.0": {
+        "pre_upgrade_actions": [
+          "Backup Jaeger CR configurations",
+          "Verify storage backend is healthy",
+          "Review sampling strategies"
+        ],
+        "breaking_changes": [],
+        "known_issues": [],
+        "estimated_downtime": "5-10 minutes",
+        "rollback_supported": true
+      },
+      "1.42.0->1.47.0": {
+        "pre_upgrade_actions": [
+          "Plan migration to OpenTelemetry Collector",
+          "Update client instrumentation libraries",
+          "Test trace collection with OTLP protocol"
+        ],
+        "breaking_changes": [
+          "Jaeger Agent deprecated in favor of OTLP"
+        ],
+        "known_issues": [],
+        "estimated_downtime": "5-10 minutes",
+        "rollback_supported": true
+      },
+      "1.47.0->1.51.0": {
+        "pre_upgrade_actions": [
+          "Migrate to OpenTelemetry native resources",
+          "Update all client SDKs to OTLP exporters",
+          "Review and update trace sampling configurations"
+        ],
+        "breaking_changes": [
+          "Legacy Jaeger client support removed"
+        ],
+        "known_issues": [],
+        "estimated_downtime": "10-15 minutes",
+        "rollback_supported": false
+      }
+    }
+  },
+  "general_requirements": {
+    "before_any_upgrade": [
+      "Backup all operator Custom Resources (CRs)",
+      "Verify cluster has sufficient resources (CPU, Memory, Storage)",
+      "Review Red Hat release notes for the target operator version",
+      "Test upgrade in non-production environment first",
+      "Ensure cluster is in healthy state (all nodes ready)",
+      "Check for any alerts in monitoring system",
+      "Verify etcd cluster health",
+      "Ensure adequate maintenance window"
+    ],
+    "during_upgrade": [
+      "Monitor operator logs for errors",
+      "Watch pod status in operator namespace",
+      "Check for any new alerts",
+      "Monitor cluster resource utilization"
+    ],
+    "after_upgrade": [
+      "Verify operator is in Succeeded phase",
+      "Check all operator-managed pods are running",
+      "Run smoke tests on operator functionality",
+      "Review operator logs for warnings",
+      "Update documentation with new version",
+      "Monitor for 24-48 hours for delayed issues"
+    ]
+  }
+}
